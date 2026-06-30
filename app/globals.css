@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 38 45% 97%;
+  --foreground: 206 30% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 206 30% 12%;
+  --surface: 47 100% 98%;
+  --surface-foreground: 206 30% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 206 30% 12%;
+  --primary: 171 72% 29%;
+  --primary-foreground: 42 100% 98%;
+  --secondary: 39 78% 90%;
+  --secondary-foreground: 26 52% 20%;
+  --muted: 35 32% 92%;
+  --muted-foreground: 210 12% 38%;
+  --accent: 10 88% 91%;
+  --accent-foreground: 10 64% 24%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+  --success: 145 63% 36%;
+  --success-foreground: 210 40% 98%;
+  --warning: 35 92% 52%;
+  --warning-foreground: 25 58% 16%;
+  --border: 34 26% 84%;
+  --input: 34 26% 84%;
+  --ring: 171 72% 29%;
+  --radius: 1rem;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-background font-sans text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(13, 148, 136, 0.14), transparent 28%),
+    radial-gradient(circle at 80% 12%, rgba(251, 146, 60, 0.16), transparent 24%),
+    linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(255, 247, 237, 0.96));
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+::selection {
+  @apply bg-primary/20;
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flight Test Operation Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./flight-test-ops-legacy.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">ZipOps Flight Test</p>
+          <div class="hero__meta">
+            <span id="ops-date">Ops Date: --</span>
+            <span id="latest-update">Latest Update: --</span>
+          </div>
+          <div class="hero__controls">
+            <fieldset class="control control--multi">
+              <span>Role</span>
+              <details class="filter-menu" id="role-filter">
+                <summary id="role-filter-label">Controller</summary>
+                <div class="filter-menu__content">
+                  <label class="filter-chip"><input type="radio" name="role-filter-option" value="lead" /> Lead</label>
+                  <label class="filter-chip"><input type="radio" name="role-filter-option" value="controller" checked /> Controller</label>
+                  <label class="filter-chip"><input type="radio" name="role-filter-option" value="operator" /> Operator</label>
+                  <label class="filter-chip"><input type="radio" name="role-filter-option" value="fleet_health" /> Fleet Health</label>
+                  <label class="filter-chip"><input type="radio" name="role-filter-option" value="ev3_manager" /> EV3 Fleet Manager</label>
+                </div>
+              </details>
+            </fieldset>
+            <fieldset class="control control--multi">
+              <span>Site Filter</span>
+              <details class="filter-menu" id="site-filter">
+                <summary id="site-filter-label">All Sites</summary>
+                <div class="filter-menu__content">
+                  <input type="text" class="filter-search" id="site-filter-search" placeholder="Search sites" aria-label="Search sites" />
+                  <button type="button" class="filter-action" data-site-action="all">Select all sites</button>
+                  <button type="button" class="filter-action" data-site-action="none">Select no sites</button>
+                  <label class="filter-chip"><input type="checkbox" value="Anna Walmart-6963" /> Anna Walmart-6963</label>
+                  <label class="filter-chip"><input type="checkbox" value="Aviary" /> Aviary</label>
+                  <label class="filter-chip"><input type="checkbox" value="Bedford Walmart-1178" /> Bedford Walmart-1178</label>
+                  <label class="filter-chip"><input type="checkbox" value="Burleson Walmart-0220" /> Burleson Walmart-0220</label>
+                  <label class="filter-chip"><input type="checkbox" value="Cascade" /> Cascade</label>
+                  <label class="filter-chip"><input type="checkbox" value="Dallas Walmart-2427" /> Dallas Walmart-2427</label>
+                  <label class="filter-chip"><input type="checkbox" value="Dallas Walmart-2667" /> Dallas Walmart-2667</label>
+                  <label class="filter-chip"><input type="checkbox" value="Denton Walmart-4627" /> Denton Walmart-4627</label>
+                  <label class="filter-chip"><input type="checkbox" value="DeSoto Walmart-3432" /> DeSoto Walmart-3432</label>
+                  <label class="filter-chip"><input type="checkbox" value="Ennis Walmart-0286" /> Ennis Walmart-0286</label>
+                  <label class="filter-chip"><input type="checkbox" value="Esparto" /> Esparto</label>
+                  <label class="filter-chip"><input type="checkbox" value="Fort Worth 7496 N Beach" /> Fort Worth 7496 N Beach</label>
+                  <label class="filter-chip"><input type="checkbox" value="Frisco Preston Lebanon Crossing" /> Frisco Preston Lebanon Crossing</label>
+                  <label class="filter-chip"><input type="checkbox" value="Greenville Walmart-0427" /> Greenville Walmart-0427</label>
+                  <label class="filter-chip"><input type="checkbox" value="Harris County 10650 FM 1960" /> Harris County 10650 FM 1960</label>
+                  <label class="filter-chip"><input type="checkbox" value="Houston Hub 1" /> Houston Hub 1</label>
+                  <label class="filter-chip"><input type="checkbox" value="Kaufman Walmart-4164" /> Kaufman Walmart-4164</label>
+                  <label class="filter-chip"><input type="checkbox" value="Lewisville Walmart-5092" /> Lewisville Walmart-5092</label>
+                  <label class="filter-chip"><input type="checkbox" value="McKinney Walmart-0206" /> McKinney Walmart-0206</label>
+                  <label class="filter-chip"><input type="checkbox" value="Mesquite Walmart-0789" /> Mesquite Walmart-0789</label>
+                  <label class="filter-chip"><input type="checkbox" value="Nest 0" /> Nest 0</label>
+                  <label class="filter-chip"><input type="checkbox" value="Nest 0 MX Square" /> Nest 0 MX Square</label>
+                  <label class="filter-chip"><input type="checkbox" value="Nest 0 South" /> Nest 0 South</label>
+                  <label class="filter-chip"><input type="checkbox" value="Nest W" /> Nest W</label>
+                  <label class="filter-chip"><input type="checkbox" value="Nest Z" /> Nest Z</label>
+                  <label class="filter-chip"><input type="checkbox" value="nestz-skunk" /> nestz-skunk</label>
+                  <label class="filter-chip"><input type="checkbox" value="P2 Pea Ridge Walmart-6971" /> P2 Pea Ridge Walmart-6971</label>
+                  <label class="filter-chip"><input type="checkbox" value="Princeton Walmart-7178" /> Princeton Walmart-7178</label>
+                  <label class="filter-chip"><input type="checkbox" value="Prosper Walmart-6300" /> Prosper Walmart-6300</label>
+                  <label class="filter-chip"><input type="checkbox" value="Red Oak Walmart-3433" /> Red Oak Walmart-3433</label>
+                  <label class="filter-chip"><input type="checkbox" value="Richardson" /> Richardson</label>
+                  <label class="filter-chip"><input type="checkbox" value="Roanoke Walmart-5247" /> Roanoke Walmart-5247</label>
+                  <label class="filter-chip"><input type="checkbox" value="Rowlett Zipline" /> Rowlett Zipline</label>
+                  <label class="filter-chip"><input type="checkbox" value="Royse City Walmart-5987" /> Royse City Walmart-5987</label>
+                  <label class="filter-chip"><input type="checkbox" value="Terrell Walmart-0265" /> Terrell Walmart-0265</label>
+                  <label class="filter-chip"><input type="checkbox" value="Truckzilla Windy" /> Truckzilla Windy</label>
+                  <label class="filter-chip"><input type="checkbox" value="Va Fort Lawton" /> Va Fort Lawton</label>
+                  <label class="filter-chip"><input type="checkbox" value="Waxahachie Walmart-0260" /> Waxahachie Walmart-0260</label>
+                  <label class="filter-chip"><input type="checkbox" value="Weatherford Walmart-0963" /> Weatherford Walmart-0963</label>
+                </div>
+              </details>
+            </fieldset>
+          </div>
+          <h1>Flight Test Operation Dashboard</h1>
+          <p class="lede" id="role-copy">
+            Preview the lead fleet view, controller board, operator lane, and fleet health workflows using static sample data.
+          </p>
+        </div>
+
+        <aside class="mission-card">
+          <div class="mission-card__heading">
+            <div>
+              <span class="mission-card__label">Current Ops Snapshot</span>
+              <strong id="snapshot-role">Controller</strong>
+            </div>
+            <span class="pill pill--info">Trial Build</span>
+          </div>
+          <div class="snapshot-grid" id="snapshot-grid"></div>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--cards" id="cards-panel">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Test Cards</p>
+              <h2>Test card board</h2>
+            </div>
+            <button type="button" class="filter-action filter-action--compact panel-header-action" id="unassign-visible-button" hidden>Clear Working</button>
+            <div class="panel-filter-row" id="cards-filter-row" hidden>
+              <fieldset class="control control--multi panel-filter">
+                <span>Saved Views</span>
+                <details class="filter-menu" id="saved-views-menu">
+                  <summary id="saved-views-label">All Cards</summary>
+                  <div class="filter-menu__content" id="saved-views-content"></div>
+                </details>
+              </fieldset>
+              <fieldset class="control control--multi panel-filter">
+                <span>Site</span>
+                <details class="filter-menu" id="card-site-filter">
+                  <summary id="card-site-filter-label">All Sites</summary>
+                  <div class="filter-menu__content" id="card-site-filter-content"></div>
+                </details>
+              </fieldset>
+              <fieldset class="control control--multi panel-filter">
+                <span>Shift</span>
+                <details class="filter-menu" id="card-shift-filter">
+                  <summary id="card-shift-filter-label">All Shifts</summary>
+                  <div class="filter-menu__content" id="card-shift-filter-content"></div>
+                </details>
+              </fieldset>
+              <fieldset class="control control--multi panel-filter">
+                <span>Priority</span>
+                <details class="filter-menu" id="card-priority-filter">
+                  <summary id="card-priority-filter-label">All Priorities</summary>
+                  <div class="filter-menu__content" id="card-priority-filter-content"></div>
+                </details>
+              </fieldset>
+              <fieldset class="control control--multi panel-filter">
+                <span>Status</span>
+                <details class="filter-menu" id="card-status-filter">
+                  <summary id="card-status-filter-label">All Statuses</summary>
+                  <div class="filter-menu__content" id="card-status-filter-content"></div>
+                </details>
+              </fieldset>
+              <fieldset class="control control--multi panel-filter">
+                <span>Category</span>
+                <details class="filter-menu" id="card-category-filter">
+                  <summary id="card-category-filter-label">All Categories</summary>
+                  <div class="filter-menu__content" id="card-category-filter-content"></div>
+                </details>
+              </fieldset>
+            </div>
+          </div>
+          <div id="cards-panel-content" class="cards-grid"></div>
+        </section>
+
+        <section class="panel panel--summary">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2 id="dashboard-title">Controller overview</h2>
+            </div>
+          </div>
+          <div class="summary-grid" id="summary-grid"></div>
+        </section>
+
+        <section class="panel panel--controller-special" id="controller-special-section" hidden>
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Controller Focus</p>
+              <h2>6 pack and EV3 board</h2>
+            </div>
+          </div>
+          <div id="controller-special-content" class="controller-focus-grid"></div>
+        </section>
+
+        <section class="panel panel--main">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Operations Board</p>
+              <h2 id="main-panel-title">Live aircraft board</h2>
+            </div>
+            <fieldset class="control control--multi panel-filter" id="card-filter-control" hidden>
+              <span>Test Cards</span>
+              <details class="filter-menu" id="card-filter">
+                <summary id="card-filter-label">All Test Cards</summary>
+                <div class="filter-menu__content" id="card-filter-content"></div>
+              </details>
+            </fieldset>
+          </div>
+          <div id="main-panel-content"></div>
+        </section>
+
+        <section class="panel panel--side">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Attention Queue</p>
+              <h2>Zips needing attention</h2>
+            </div>
+          </div>
+          <div id="noteworthy-list" class="stack"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./flight-test-ops-legacy.js"></script>
+  </body>
+</html>

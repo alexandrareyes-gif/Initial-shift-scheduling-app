@@ -1,0 +1,5 @@
+{
+  "/employees/page": "app/employees/page.js",
+  "/shift-slots/page": "app/shift-slots/page.js",
+  "/schedule/page": "app/schedule/page.js"
+}

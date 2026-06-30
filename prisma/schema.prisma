@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id              String              @id @default(cuid())
+  name            String              @unique
+  employeeRoles   EmployeeRole[]
+  staffingNeeds   StaffingNeed[]
+  templateNeeds   ShiftTemplateNeed[]
+}
+
+model Location {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  staffingNeeds StaffingNeed[]
+  templates     ShiftTemplate[]
+}
+
+model Employee {
+  id                   String            @id @default(cuid())
+  name                 String
+  contact              String
+  isActive             Boolean           @default(true)
+  maxWeeklyHours       Int
+  preferredWeeklyHours Int
+  notes                String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  removedAt            DateTime?
+  removalReason        String?
+  rotations            EmployeeRotation[]
+  leadPreferences      EmployeeLeadPreference[]
+  qualifiedRoles       EmployeeRole[]
+  availabilityRules    AvailabilityRule[]
+  timeOffBlocks        TimeOffBlock[]
+  assignments          ShiftAssignment[]
+}
+
+model EmployeeLeadPreference {
+  id        String   @id @default(cuid())
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employeeId String
+  shiftType String
+
+  @@unique([employeeId, shiftType])
+  @@index([shiftType])
+}
+
+model EmployeeRotation {
+  id                         String   @id @default(cuid())
+  employee                   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employeeId                 String
+  rotationStartDate          DateTime
+  currentShiftType           String
+  blockLengthWeeks           Int      @default(6)
+  postSunriseShiftPreference String
+  active                     Boolean  @default(true)
+  notes                      String?
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+
+  @@index([employeeId, active])
+}
+
+model EmployeeRole {
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employeeId String
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  roleId     String
+
+  @@id([employeeId, roleId])
+  @@index([roleId])
+}
+
+model AvailabilityRule {
+  id         String   @id @default(cuid())
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employeeId String
+  dayOfWeek  Int
+  startMin   Int
+  endMin     Int
+
+  @@index([employeeId, dayOfWeek])
+}
+
+model TimeOffBlock {
+  id         String   @id @default(cuid())
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employeeId String
+  startsAt   DateTime
+  endsAt     DateTime
+  reason     String?
+  approved   Boolean  @default(true)
+
+  @@index([employeeId, startsAt, endsAt])
+}
+
+model ScheduleWeek {
+  id           String        @id @default(cuid())
+  weekStart    DateTime      @unique
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  staffingNeeds StaffingNeed[]
+}
+
+model ShiftTemplate {
+  id         String             @id @default(cuid())
+  name       String             @unique
+  location   Location           @relation(fields: [locationId], references: [id])
+  locationId String
+  notes      String?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  needs      ShiftTemplateNeed[]
+}
+
+model ShiftTemplateNeed {
+  id              String        @id @default(cuid())
+  template        ShiftTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  templateId      String
+  shiftName       String
+  role            Role          @relation(fields: [roleId], references: [id])
+  roleId          String
+  startMin        Int
+  endMin          Int
+  headcount       Int
+  targetHeadcount Int          @default(5)
+  assignmentType  String       @default("REQUIRED_ROLE")
+  countsTowardFlightTestCrew Boolean @default(true)
+  notes           String?
+}
+
+model StaffingNeed {
+  id             String            @id @default(cuid())
+  scheduleWeek   ScheduleWeek      @relation(fields: [scheduleWeekId], references: [id], onDelete: Cascade)
+  scheduleWeekId String
+  date           DateTime
+  shiftName      String
+  startMin       Int
+  endMin         Int
+  headcount      Int
+  targetHeadcount Int
+  assignmentType String            @default("REQUIRED_ROLE")
+  countsTowardFlightTestCrew Boolean @default(true)
+  notes          String?
+  role           Role              @relation(fields: [roleId], references: [id])
+  roleId         String
+  location       Location          @relation(fields: [locationId], references: [id])
+  locationId     String
+  assignments    ShiftAssignment[]
+  openRoles      OpenRole[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([scheduleWeekId, date])
+}
+
+model ShiftAssignment {
+  id             String       @id @default(cuid())
+  staffingNeed   StaffingNeed @relation(fields: [staffingNeedId], references: [id], onDelete: Cascade)
+  staffingNeedId String
+  employee       Employee     @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  employeeId     String
+  createdByAuto  Boolean      @default(false)
+  overrideReason String?
+  assignmentType String       @default("REQUIRED_ROLE")
+  assignedRole   String?
+  countsTowardFlightTestCrew Boolean @default(true)
+  roleBalanceScore Float?
+  assignmentReason String?
+  rotationMatched Boolean     @default(true)
+  rotationOverride Boolean    @default(false)
+  rotationWarning String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([staffingNeedId, employeeId])
+  @@index([employeeId, staffingNeedId])
+}
+
+model OpenRole {
+  id             String       @id @default(cuid())
+  staffingNeed   StaffingNeed @relation(fields: [staffingNeedId], references: [id], onDelete: Cascade)
+  staffingNeedId String
+  openItemType   String       @default("REQUIRED_ROLE")
+  requiredRole   String?
+  reason         String
+  reasonCategory String?
+  status         String       @default("Unfilled")
+  notes          String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([staffingNeedId])
+}
